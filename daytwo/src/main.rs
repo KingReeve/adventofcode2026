@@ -17,13 +17,8 @@ fn main() {
         .chars()
         .filter(|c| !c.is_whitespace())
         .collect();
-    let totalr = instructions.iter().filter(|c| **c == 'r').count();
-    let totalo = instructions.iter().filter(|c| **c == 'o').count();
-    let totaly = instructions.iter().filter(|c| **c == 'y').count();
-    let totalg = instructions.iter().filter(|c| **c == 'g').count();
-    let totalb = instructions.iter().filter(|c| **c == 'b').count();
-    let totalv = instructions.iter().filter(|c| **c == 'v').count();
-    let max_dist = (totalr + totalo + totaly + totalg + totalb + totalv - 5) * 6 + 25;
+    let total = instructions.len();
+    let max_dist = 6 * total - 5;
     for color in instructions.into_iter() {
         let index: i32 = *colors.get(&color).unwrap_or_else(|| panic!("{color:?}"));
         let distance: i32 = (index - cur).rem_euclid(6);
