@@ -18,12 +18,14 @@ fn main() {
         for j in 0..w - 1 {
             let mut side = 1;
             while i + side < h && j + side < w {
-                if input[i][j] == '#'
-                    && input[i + side][j] == '#'
-                    && input[i][j + side] == '#'
-                    && input[i + side][j + side] == '#'
-                {
-                    count += 1;
+                for k in 0..side{
+                    if input[i][j+k] == '#'
+                        && input[i + side-k][j] == '#'
+                        && input[i+k][j + side] == '#'
+                        && input[i + side][j + side -k] == '#'
+                    {
+                        count += 1;
+                    }
                 }
                 side += 1;
             }
